@@ -8,9 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,13 +23,13 @@ import androidx.compose.ui.unit.dp
 import hr.foi.popapp.core.network.ResponseListener
 import hr.foi.popapp.core.network.models.ErrorResponseBody
 import hr.foi.popapp.core.network.models.SuccessfulResponseBody
-import hr.foi.popapp.ws.models.responses.RegisteredUser
 import hr.foi.popapp.ui.components.PasswordTextField
 import hr.foi.popapp.ui.components.RoleSelector
 import hr.foi.popapp.ui.components.StyledButton
 import hr.foi.popapp.ui.components.StyledTextField
 import hr.foi.popapp.ws.models.RegistrationBody
 import hr.foi.popapp.ws.models.Role
+import hr.foi.popapp.ws.models.responses.RegisteredUser
 import hr.foi.popapp.ws.request_handlers.RegistrationRequestHandler
 
 @Composable
@@ -64,10 +61,7 @@ fun RegistrationPage(
         mutableStateOf("")
     }
 
-    val availableRoles = listOf(
-        Role("Buyer", Icons.Default.Person, "buyer"),
-        Role("Seller", Icons.Default.ShoppingCart, "seller")
-    )
+    val availableRoles = Role.entries
 
     Column(
         modifier = Modifier
@@ -105,7 +99,7 @@ fun RegistrationPage(
             keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Done)
         )
 
-        var selectedRole by remember { mutableStateOf(availableRoles[0])}
+        var selectedRole by remember { mutableStateOf(Role.BUYER)}
         RoleSelector(
             roles = availableRoles,
             selected = selectedRole,
@@ -124,7 +118,7 @@ fun RegistrationPage(
                     username,
                     email,
                     password,
-                    "buyer"
+                    selectedRole.apiValue
                 )
 
                 val registrationRequestHandler = RegistrationRequestHandler(requestBody)

@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -14,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hr.foi.popapp.ws.models.responses.Product
 import java.util.Locale
@@ -22,13 +22,11 @@ import java.util.Locale
 fun ProductCard(product: Product) {
     OutlinedCard(
         modifier = Modifier
-            .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
         shape = MaterialTheme.shapes.medium,
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
                 .padding(16.dp)
         ) {
             Text(
@@ -64,6 +62,20 @@ fun ProductCard(product: Product) {
             }
         }
     }
+}
+
+@Preview
+@Composable
+fun ProductCardPreview() {
+    ProductCard(
+        product = Product(
+            id = 0,
+            name = "Preview Product",
+            description = "Lorem ipsum dolor sit amet",
+            price = 10,
+            quantity = 2
+        )
+    )
 }
 
 /**

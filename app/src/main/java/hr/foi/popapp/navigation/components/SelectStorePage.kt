@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -30,10 +31,12 @@ import com.utsman.osmandcompose.OpenStreetMap
 import com.utsman.osmandcompose.ZoomButtonVisibility
 import com.utsman.osmandcompose.rememberCameraState
 import com.utsman.osmandcompose.rememberMarkerState
+import hr.foi.popapp.R
 import hr.foi.popapp.ui.components.StyledButton
 import hr.foi.popapp.viewmodels.StoresViewModel
 import hr.foi.popapp.ws.models.responses.Store
 import org.osmdroid.util.GeoPoint
+import androidx.compose.ui.platform.LocalResources
 
 @Composable
 fun SelectStorePage(
@@ -104,7 +107,11 @@ fun SelectStorePage(
                     onClick = {
                         selectedStore = store
                         true
-                    }
+                    },
+                    icon = LocalResources.current.getDrawable(
+                        R.drawable.baseline_storefront_24,
+                        null
+                    )
                 )
             }
         }

@@ -37,6 +37,8 @@ import hr.foi.popapp.viewmodels.StoresViewModel
 import hr.foi.popapp.ws.models.responses.Store
 import org.osmdroid.util.GeoPoint
 import androidx.compose.ui.platform.LocalResources
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import hr.foi.popapp.ui.components.StoreCard
 
 @Composable
@@ -108,6 +110,7 @@ fun SelectStorePage(
                     },
                     onClick = {
                         selectedStore = store
+                        viewModel.setSelectedStoreName(selectedStore!!.name!!)
                         true
                     },
                     icon = LocalResources.current.getDrawable(
@@ -121,7 +124,9 @@ fun SelectStorePage(
         StyledButton(
             label = selectedStore?.name ?: "Select a store",
             enabled = selectedStore != null,
-            onClick = { }
+            onClick = {
+                viewModel.assignStore()
+            }
         )
     }
 }

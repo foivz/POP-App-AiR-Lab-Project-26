@@ -20,17 +20,26 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hr.foi.popapp.core.login.Auth
 import hr.foi.popapp.ui.components.MenuItem
+import hr.foi.popapp.ui.models.MenuOption
 import hr.foi.popapp.ui.theme.POPAppTheme
-import java.util.Locale
+import hr.foi.popapp.ws.models.Role
+
+
+val menuOptions = listOf(
+    MenuOption("balance", "Balance", Icons.Default.Star),
+    MenuOption("invoices", "Invoices", Icons.AutoMirrored.Filled.List),
+    MenuOption("buy", "Buy", Icons.Default.ShoppingCart, visibleTo = setOf(Role.BUYER)),
+    MenuOption("products", "Products", Icons.Default.ShoppingCart, visibleTo = setOf(Role.SELLER)),
+)
+
+private fun menuOptionsFor(role: Role?): List<MenuOption> =
+    role?.let { r -> menuOptions.filter { r in it.visibleTo } }.orEmpty()
 
 @Composable
-fun HomePage(onMenuOptionSelected: (optionName: String) -> Unit) {
-    val menuItems = listOf(
-        "Products" to Icons.Default.ShoppingCart,
-        "Balance" to Icons.Default.Star,
-        "Invoices" to Icons.AutoMirrored.Filled.List,
-    )
-
+fun HomePage(
+    role: Role? = Role.fromApiValue(Auth.loggedInUserData?.role),
+    onMenuOptionSelected: (route: String) -> Unit
+) {
     Column(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
         Text(
             text = "Welcome, ${Auth.loggedInUserData?.firstName ?: "[Unknown name]"}",
@@ -47,8 +56,10 @@ fun HomePage(onMenuOptionSelected: (optionName: String) -> Unit) {
             .background(MaterialTheme.colorScheme.background)
             .padding(20.dp)
     ) {
-        items(menuItems) { (text, icon) ->
-            MenuItem(text, icon) { onMenuOptionSelected(text.lowercase(Locale.getDefault())) }
+        items(menuOptionsFor(role)) { option ->
+            MenuItem(option.label, option.icon) {
+                onMenuOptionSelected(option.route)
+            }
         }
     }
 }
@@ -57,6 +68,6 @@ fun HomePage(onMenuOptionSelected: (optionName: String) -> Unit) {
 @Composable
 fun HomePagePreview() {
     POPAppTheme {
-        HomePage {}
+        HomePage(role = Role.SELLER) {}
     }
 }

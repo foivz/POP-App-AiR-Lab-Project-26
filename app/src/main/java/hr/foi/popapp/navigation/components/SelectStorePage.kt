@@ -37,6 +37,7 @@ import hr.foi.popapp.viewmodels.StoresViewModel
 import hr.foi.popapp.ws.models.responses.Store
 import org.osmdroid.util.GeoPoint
 import androidx.compose.ui.platform.LocalResources
+import hr.foi.popapp.ui.components.StoreCard
 
 @Composable
 fun SelectStorePage(
@@ -102,7 +103,8 @@ fun SelectStorePage(
                 Marker(
                     state = markerState,
                     infoWindowContent = {
-                        Text(text = store.name!!)
+                        StoreCard(store = store)
+                        storeMarkers.forEach { (ms) -> if (ms != markerState) ms.marker!!.closeInfoWindow() }
                     },
                     onClick = {
                         selectedStore = store

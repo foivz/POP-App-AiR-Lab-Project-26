@@ -18,6 +18,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.google.android.gms.ads.AdSize
+import hr.foi.popapp.ads.AdUnits
+import hr.foi.popapp.ads.AdmobBanner
 import hr.foi.popapp.core.login.Auth
 import hr.foi.popapp.ui.components.MenuItem
 import hr.foi.popapp.ui.models.MenuOption
@@ -34,6 +37,15 @@ val menuOptions = listOf(
 
 private fun menuOptionsFor(role: Role?): List<MenuOption> =
     role?.let { r -> menuOptions.filter { r in it.visibleTo } }.orEmpty()
+
+// One type for everything the home list can show, so `when` below must handle every kind.
+sealed interface HomeEntry {
+    data class Menu(val option: MenuOption) : HomeEntry
+    data object Ad : HomeEntry
+}
+
+private fun homeEntriesFor(role: Role?): List<HomeEntry> =
+    menuOptionsFor(role).map(HomeEntry::Menu) + HomeEntry.Ad
 
 @Composable
 fun HomePage(
@@ -56,9 +68,16 @@ fun HomePage(
             .background(MaterialTheme.colorScheme.background)
             .padding(20.dp)
     ) {
-        items(menuOptionsFor(role)) { option ->
-            MenuItem(option.label, option.icon) {
-                onMenuOptionSelected(option.route)
+        items(homeEntriesFor(role)) { entry ->
+            when (entry) {
+                is HomeEntry.Menu -> MenuItem(entry.option.label, entry.option.icon) {
+                    onMenuOptionSelected(entry.option.route)
+                }
+                HomeEntry.Ad -> AdmobBanner(
+                    unitId = AdUnits.BANNER_HOME,
+                    adSize = AdSize.LARGE_BANNER,
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
     }

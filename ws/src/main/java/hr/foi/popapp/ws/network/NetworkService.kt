@@ -8,6 +8,7 @@ object NetworkService {
 
     private val instance: Retrofit = Retrofit.Builder()
         .baseUrl(BASE_URL)
+        .client(HTTPLogger.getLogger())
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 

@@ -16,7 +16,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+import hr.foi.popapp.ads.AdUnits
 import hr.foi.popapp.core.login.Auth
 import hr.foi.popapp.login_username_password.UsernamePasswordLoginHandler
 import hr.foi.popapp.navigation.components.CreateStorePage
@@ -34,6 +39,21 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     private val loginHandlers = listOf(UsernamePasswordLoginHandler())
     private val currentLoginHandler = loginHandlers[0]
+    private var interstitialAd: InterstitialAd? = null
+
+    // Loads ahead of time: a full-screen ad that starts loading on tap arrives too late.
+    private fun loadInterstitial() {
+        InterstitialAd.load(
+            this,
+            AdUnits.INTERSTITIAL,
+            AdRequest.Builder().build(),
+            object : InterstitialAdLoadCallback() {
+                override fun onAdLoaded(ad: InterstitialAd) {
+                    interstitialAd = ad
+                }
+            },
+        )
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,6 +61,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             MobileAds.initialize(this@MainActivity) {}
         }
+        loadInterstitial()
         enableEdgeToEdge()
         setContent {
             POPAppTheme(dynamicColor = false) {
@@ -89,7 +110,22 @@ class MainActivity : ComponentActivity() {
                             composable("home") {
                                 HomePage(onMenuOptionSelected = { selectedRoute ->
                                     when (selectedRoute) {
-                                        "products" -> navController.navigate("products")
+                                        "products" -> {
+                                            val ad = interstitialAd
+                                            if (ad == null) {
+                                                navController.navigate("products")
+                                            } else {
+                                                // An interstitial can be shown only once.
+                                                interstitialAd = null
+                                                ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+                                                    override fun onAdDismissedFullScreenContent() {
+                                                        navController.navigate("products")
+                                                        loadInterstitial()
+                                                    }
+                                                }
+                                                ad.show(this@MainActivity)
+                                            }
+                                        }
                                         else -> Toast.makeText(
                                             applicationContext,
                                             "Not implemented yet",

@@ -1,6 +1,7 @@
 package hr.foi.popapp.navigation.components
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
@@ -9,6 +10,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import hr.foi.popapp.ads.AdUnits
+import hr.foi.popapp.ads.AdmobBanner
 import hr.foi.popapp.ui.components.ProductCard
 import hr.foi.popapp.ws.models.responses.Product
 import hr.foi.popapp.viewmodels.ProductsViewModel
@@ -22,10 +25,21 @@ fun ProductPage(viewModel: ProductsViewModel = viewModel()) {
             modifier = Modifier.fillMaxSize()
         )
     } else {
+        val rows = products.withIndex().map { (index, product) ->
+            ProductRow(product, adSlot = if ((index + 1) % AD_EVERY == 0) index / AD_EVERY else null)
+        }
         LazyColumn {
-            items(products) { product ->
-                ProductCard(product = product)
+            items(rows) { row ->
+                ProductCard(product = row.product)
+                if (row.adSlot != null) {
+                    AdmobBanner(unitId = AdUnits.BANNER_PRODUCTS, modifier = Modifier.fillMaxWidth())
+                }
             }
         }
     }
 }
+
+private const val AD_EVERY = 4
+
+// adSlot numbers the ads (0, 1, 2...) so each one can keep its own AdView later.
+private data class ProductRow(val product: Product, val adSlot: Int?)

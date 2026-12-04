@@ -10,11 +10,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.google.android.gms.ads.MobileAds
 import hr.foi.popapp.core.login.Auth
 import hr.foi.popapp.login_username_password.UsernamePasswordLoginHandler
 import hr.foi.popapp.navigation.components.CreateStorePage
@@ -26,6 +28,8 @@ import hr.foi.popapp.navigation.components.ProductPage
 import hr.foi.popapp.navigation.components.RegistrationPage
 import hr.foi.popapp.navigation.components.SelectStorePage
 import hr.foi.popapp.ui.theme.POPAppTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private val loginHandlers = listOf(UsernamePasswordLoginHandler())
@@ -33,6 +37,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Initialization does disk and network work, so Google asks for it off the main thread.
+        lifecycleScope.launch(Dispatchers.IO) {
+            MobileAds.initialize(this@MainActivity) {}
+        }
         enableEdgeToEdge()
         setContent {
             POPAppTheme(dynamicColor = false) {

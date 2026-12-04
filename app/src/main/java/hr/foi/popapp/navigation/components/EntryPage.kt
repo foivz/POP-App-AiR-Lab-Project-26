@@ -15,6 +15,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hr.foi.popapp.R
+import hr.foi.popapp.ads.AdUnits
+import hr.foi.popapp.ads.AdmobBanner
 
 @Composable
 fun EntryPage(
@@ -35,14 +37,17 @@ fun EntryPage(
             }
         },
         bottomBar = {
-            Text(
-                text = "Copyright FOI 2023",
-                style = typography.bodySmall,
-                modifier = Modifier
-                    .padding(vertical = 16.dp)
-                    .fillMaxWidth(),
-                textAlign = TextAlign.Center,
-            )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    text = "Copyright FOI 2023",
+                    style = typography.bodySmall,
+                    modifier = Modifier
+                        .padding(vertical = 16.dp)
+                        .fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                )
+                AdmobBanner(unitId = AdUnits.BANNER_ENTRY)
+            }
         }
     ) {
         Column(

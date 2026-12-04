@@ -73,15 +73,7 @@ class MainActivity : ComponentActivity() {
                             composable("login") {
                                 LoginPage(
                                     onSuccessfulLogin = {
-                                        val userData = Auth.loggedInUserData!!
-                                        // Always show the store maps after login (even if the user already has a store),
-                                        // so the whole class can share one seller and one buyer account.
-                                        val destination = when (userData.role) {
-                                            "seller" -> "create-store"
-                                            "buyer" -> "select-store"
-                                            else -> "home"
-                                        }
-                                        navController.navigate(destination)
+                                        navController.navigate("home")
                                     },
                                     currentLoginHandler
                                 )

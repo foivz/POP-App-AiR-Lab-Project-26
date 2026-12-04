@@ -1,5 +1,6 @@
 package hr.foi.popapp.ui.components
 
+import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,14 +14,22 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import hr.foi.popapp.PaymentActivity
 import hr.foi.popapp.ws.models.responses.Product
 import java.util.Locale
 
 @Composable
 fun ProductCard(product: Product) {
+    val context = LocalContext.current
     OutlinedCard(
+        onClick = {
+            val intent = Intent(context, PaymentActivity::class.java)
+                .putExtra(PaymentActivity.EXTRA_PRICE_IN_CENTS, product.price ?: 0)
+            context.startActivity(intent)
+        },
         modifier = Modifier
             .padding(horizontal = 16.dp, vertical = 8.dp),
         shape = MaterialTheme.shapes.medium,

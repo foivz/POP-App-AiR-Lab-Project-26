@@ -27,6 +27,7 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
     implementation(libs.gson)
+    implementation(libs.okhttp.logging.interceptor)
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)

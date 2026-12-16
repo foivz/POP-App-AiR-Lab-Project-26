@@ -34,6 +34,7 @@ dependencies {
     implementation(libs.androidx.ui)
     implementation(libs.material)
     testImplementation(libs.junit)
+    testImplementation(libs.mockwebserver3)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 }

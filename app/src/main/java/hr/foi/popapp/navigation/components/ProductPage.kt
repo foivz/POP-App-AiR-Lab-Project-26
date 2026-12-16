@@ -2,14 +2,18 @@ package hr.foi.popapp.navigation.components
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import hr.foi.popapp.ads.AdUnits
 import hr.foi.popapp.ads.CachedBanner
@@ -21,8 +25,12 @@ import hr.foi.popapp.viewmodels.ProductsViewModel
 @Composable
 fun ProductPage(viewModel: ProductsViewModel = viewModel()) {
     val products by viewModel.products.observeAsState(initial = emptyList())
+    val errorMessage by viewModel.errorMessage.observeAsState(initial = "")
 
-    if (products.isEmpty()) {
+    // Checked first: without it a failed request leaves the spinner turning forever.
+    if (errorMessage.isNotEmpty()) {
+        Text(text = errorMessage, color = Color.Red, modifier = Modifier.padding(16.dp))
+    } else if (products.isEmpty()) {
         CircularProgressIndicator(
             modifier = Modifier.fillMaxSize()
         )

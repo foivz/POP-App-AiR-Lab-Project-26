@@ -62,6 +62,7 @@ dependencies {
     implementation(libs.play.services.ads)
     implementation(libs.braintree.dropin)
     testImplementation(libs.junit)
+    testImplementation(libs.androidx.arch.core.testing)
     testImplementation(libs.okhttp)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

@@ -18,8 +18,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hr.foi.popapp.PaymentActivity
+import hr.foi.popapp.ui.formatPrice
 import hr.foi.popapp.ws.models.responses.Product
-import java.util.Locale
 
 @Composable
 fun ProductCard(product: Product) {
@@ -86,10 +86,3 @@ fun ProductCardPreview() {
         )
     )
 }
-
-/**
- * Prices come from the backend as an integer number of cents (e.g. 170 -> $1.70).
- * Locale.ROOT keeps the decimal separator a dot regardless of device locale.
- */
-private fun formatPrice(priceInCents: Int?): String =
-    priceInCents?.let { String.format(Locale.ROOT, "$%.2f", it / 100.0) } ?: "N/A"

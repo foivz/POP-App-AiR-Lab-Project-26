@@ -13,8 +13,8 @@ import hr.foi.popapp.core.network.ResponseListener
 import hr.foi.popapp.core.network.models.ErrorResponseBody
 import hr.foi.popapp.core.network.models.SuccessfulResponseBody
 import hr.foi.popapp.databinding.ActivityPaymentBinding
+import hr.foi.popapp.ui.formatPrice
 import hr.foi.popapp.ws.request_handlers.BraintreeRequestHandler
-import java.util.Locale
 
 // FragmentActivity, not ComponentActivity: DropInClient's constructors only take a FragmentActivity or a Fragment.
 class PaymentActivity : FragmentActivity(), DropInListener {
@@ -29,7 +29,7 @@ class PaymentActivity : FragmentActivity(), DropInListener {
 
         priceInCents = intent.getIntExtra(EXTRA_PRICE_IN_CENTS, 0)
         // The Sandbox merchant account charges in EUR.
-        binding.priceText.text = String.format(Locale.ROOT, "€%.2f", priceInCents / 100.0)
+        binding.priceText.text = formatPrice(priceInCents)
 
         // Must happen in onCreate: Drop-in registers for an activity result, which Android
         // allows only before the activity is started.
